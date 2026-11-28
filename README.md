@@ -97,15 +97,7 @@ $ cd apps/web
 $ corepack yarn dev
 ```
 
-A aplicação fica disponível em `http://localhost:5173`.
-
-Outros comandos, dentro de `apps/web`:
-
-| Comando | Descrição |
-| --- | --- |
-| `corepack yarn build` | Verifica os tipos e gera a versão de produção em `dist/` |
-| `corepack yarn preview` | Serve a versão de produção localmente |
-| `corepack yarn lint` | Executa o ESLint |
+Essa migration já cria os 5 módulos, 25 lições e os exercícios iniciais. Não é necessário iniciar Docker nem executar um seed separado.
 
 ### Modo convidado
 
