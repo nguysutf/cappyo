@@ -1,5 +1,5 @@
+import { getSqlLessonSession } from '@/data/sqlLessons'
 import { mockSqlSchema } from '@/mocks/databaseMock'
-import { mockSqlLessonSession } from '@/mocks/sqlLessonMock'
 import type { LessonSession } from '@/types/lesson'
 
 import { supabase } from './supabase'
@@ -51,9 +51,7 @@ class LessonService implements ILessonService {
       }
     }
 
-    if(!lessonId || lessonId === mockSqlLessonSession.id) return structuredClone(mockSqlLessonSession)
-
-    return { id: lessonId, journeyId, title: '', exercises: [] }
+    return getSqlLessonSession(lessonId)
   }
 
   /**
