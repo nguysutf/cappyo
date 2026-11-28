@@ -1,6 +1,7 @@
-import { FlaskConical, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import cappyNotebook from '@/assets/cappy/cappy-notebook.png'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { DatabasePanel } from '@/components/leasson/exercises/CodeWriting/components/database-panel'
 import { ResultPanel } from '@/components/leasson/exercises/CodeWriting/components/result-panel'
@@ -73,9 +74,11 @@ export function LabPage() {
 
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}><FlaskConical size={15} aria-hidden="true" /> AMBIENTE LIVRE</p>
-          <h1>Laboratório de SQL</h1>
-          <p>Escreva e execute qualquer comando SQL, sem nota e sem vidas. As mudanças ficam salvas até você restaurar o banco.</p>
+          <img src={cappyNotebook} alt="" draggable={false} />
+          <div>
+            <h1>Laboratório de SQL</h1>
+            <p>Escreva e execute qualquer comando SQL, sem nota e sem vidas. As mudanças ficam salvas até você restaurar o banco.</p>
+          </div>
         </header>
 
         <div className={styles.bancos} role="group" aria-label="Escolha o banco de dados">

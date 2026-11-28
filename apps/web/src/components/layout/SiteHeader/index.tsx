@@ -2,7 +2,6 @@ import { Flame, Gem, Star, UserRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-
 import { getNivel } from '@/services/game'
 import { getLearnerStats, type LearnerStats } from '@/services/progress'
 
@@ -26,10 +25,21 @@ export function SiteHeader() {
           <Link to="/cursos" className={styles.navLink}>Cursos</Link>
           <Link to="/laboratorio" className={styles.navLink}>Laboratório</Link>
           <Link to="/progresso" className={styles.navLink}>Progresso</Link>
-          <span className={styles.stat}><Flame size={17} fill="currentColor" aria-hidden="true" /> {stats.streak} dias</span>
-          <span className={styles.stat}><Gem size={17} fill="currentColor" aria-hidden="true" /> {stats.xp} XP</span>
-          <span className={styles.stat}><Star size={16} fill="currentColor" aria-hidden="true" /> Nível {getNivel(stats.xp)}</span>
         </nav>
+        <div className={styles.stats}>
+          <span className={`${styles.stat} ${styles.fogo}`} title="Dias seguidos">
+            <Flame size={18} fill="currentColor" aria-hidden="true" /> {stats.streak}
+            <span className="sr-only"> dias seguidos</span>
+          </span>
+          <span className={`${styles.stat} ${styles.xp}`} title="XP total">
+            <Gem size={18} fill="currentColor" aria-hidden="true" /> {stats.xp}
+            <span className="sr-only"> XP</span>
+          </span>
+          <span className={`${styles.stat} ${styles.nivel}`} title="Nível">
+            <Star size={18} fill="currentColor" aria-hidden="true" />
+            <span className="sr-only">Nível</span> {getNivel(stats.xp)}
+          </span>
+        </div>
         <Link to="/auth" className={styles.avatar} aria-label="Abrir perfil"><UserRound size={18} /></Link>
       </div>
     </header>

@@ -1,6 +1,8 @@
-import { AlertTriangle, Lightbulb } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 
+import cappyDuvida from '@/assets/cappy/cappy-duvida.png'
+import cappyOculos from '@/assets/cappy/cappy-oculos.png'
 import { ResultPanel } from '@/components/leasson/exercises/CodeWriting/components/result-panel'
 import { getSampleDatabase } from '@/data/sampleDatabases'
 import type { ModuleTheory, TheoryBlock } from '@/data/theory'
@@ -42,13 +44,23 @@ function Bloco({ block }: { block: TheoryBlock }) {
   if(block.type === 'text') return <p className={styles.texto}>{formatar(block.text)}</p>
   if(block.type === 'example') return <Exemplo block={block} />
 
-  const Icone = block.tone === 'dica' ? Lightbulb : AlertTriangle
+  if(block.tone === 'dica') {
+    return (
+      <aside className={styles.dica}>
+        <img src={cappyOculos} alt="" draggable={false} />
+        <div className={styles.balao}>
+          <strong>Dica do Cappy</strong>
+          <p>{formatar(block.text)}</p>
+        </div>
+      </aside>
+    )
+  }
 
   return (
-    <aside className={`${styles.aviso} ${styles[block.tone]}`}>
-      <Icone size={20} aria-hidden="true" />
-      <div>
-        <strong>{block.tone === 'dica' ? 'Dica' : 'Atenção'}</strong>
+    <aside className={`${styles.dica} ${styles.atencao}`}>
+      <img src={cappyDuvida} alt="" draggable={false} />
+      <div className={styles.balao}>
+        <strong>Cuidado com isso</strong>
         <p>{formatar(block.text)}</p>
       </div>
     </aside>
@@ -65,17 +77,25 @@ export function TheoryContent({ theory, headingLevel = 2 }: TheoryContentProps) 
 
   return (
     <div className={styles.conteudo}>
-      {theory.sections.map((secao) => (
+      {theory.sections.map((secao, i) => (
         <section key={secao.title} className={styles.secao}>
-          <Titulo>{secao.title}</Titulo>
+          <Titulo>
+            <span className={styles.numero} aria-hidden="true">{i + 1}</span>
+            {secao.title}
+          </Titulo>
           {secao.blocks.map((block, i) => <Bloco key={i} block={block} />)}
         </section>
       ))}
 
       <section className={styles.resumo}>
-        <Titulo>Resumo</Titulo>
+        <Titulo>O que você aprendeu</Titulo>
         <ul>
-          {theory.summary.map((item) => <li key={item}>{formatar(item)}</li>)}
+          {theory.summary.map((item) => (
+            <li key={item}>
+              <Check size={18} strokeWidth={3} aria-hidden="true" />
+              <span>{formatar(item)}</span>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

@@ -43,23 +43,11 @@
   flex: 1;
 }
 
-.statusIconWrapper {
-  width: 48px;
-  height: 48px;
-  border-radius: $radius-round;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background-color: #ffffff;
-  box-shadow: $shadow-sm;
+.cappy {
+  margin-top: -40px;
 
-  &.correctIcon {
-    color: $color-success;
-  }
-
-  &.incorrectIcon {
-    color: $color-danger;
+  @media (max-width: 600px) {
+    display: none;
   }
 }
 

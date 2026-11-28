@@ -14,21 +14,19 @@
 
 .intro {
   display: flex;
-  flex-direction: column;
-  gap: $spacing-2;
-
-  h1 { font-size: 2rem; font-weight: 800; }
-  p { color: $color-text-muted; }
-}
-
-.eyebrow {
-  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: $color-primary !important;
+  gap: $spacing-4;
+
+  img {
+    width: 96px;
+    flex-shrink: 0;
+    user-select: none;
+
+    @media (max-width: 520px) { width: 72px; }
+  }
+
+  h1 { font-size: 2rem; font-weight: 800; line-height: 1.15; }
+  p { margin-top: $spacing-1; color: $color-text-muted; max-width: 60ch; }
 }
 
 .bancos {
@@ -47,17 +45,27 @@
   text-align: left;
   padding: $spacing-3 $spacing-4;
   border: 2px solid $color-border;
-  border-radius: $radius-lg;
+  border-radius: 16px;
   background: $color-surface;
+  box-shadow: 0 4px 0 $color-border;
+  font: inherit;
   cursor: pointer;
 
-  strong { font-size: 1rem; }
+  &:active { transform: translateY(3px); box-shadow: 0 1px 0 $color-border; }
+  &:focus-visible { outline: 3px solid $color-primary; outline-offset: 2px; }
+
+  strong { font-size: 1rem; font-weight: 800; }
   span { font-size: 0.8rem; color: $color-text-muted; }
 }
 
 .bancoAtivo {
-  border-color: $color-primary;
+  border-color: #7c3aed;
   background: $color-primary-light;
+  box-shadow: 0 4px 0 #7c3aed;
+
+  &:active { box-shadow: 0 1px 0 #7c3aed; }
+
+  span { color: #475569; }
 }
 
 .area {
@@ -102,7 +110,7 @@
     border: 1px solid $color-border-dark;
     border-radius: $radius-round;
     background: $color-surface;
-    color: $color-primary;
+    color: #4f46e5;
     font-weight: 700;
     font-size: 0.8rem;
     cursor: pointer;

@@ -1,3 +1,4 @@
+import { ExerciseHeader } from '@/components/leasson/ExerciseHeader'
 import type { CodeWritingExercise } from '@/types/lesson'
 
 import styles from './ExerciseDescription.module.scss'
@@ -8,11 +9,10 @@ interface ExerciseDescriptionProps {
 
 export function ExerciseDescription({ exercise }: ExerciseDescriptionProps) {
   return (
-    <div className={styles.descriptionContainer}>
-      <span className={styles.badge}>Desafio SQL</span>
-      <h1 className={styles.title}>{exercise.title ?? exercise.question}</h1>
-      <p className={styles.question}>{exercise.question}</p>
-
+    <ExerciseHeader
+      instruction={exercise.title ?? 'Escreva a consulta SQL'}
+      question={exercise.question}
+    >
       {exercise.instructions && exercise.instructions.length > 0 && (
         <ul className={styles.instructionsList}>
           {exercise.instructions.map((inst, idx) => (
@@ -20,6 +20,6 @@ export function ExerciseDescription({ exercise }: ExerciseDescriptionProps) {
           ))}
         </ul>
       )}
-    </div>
+    </ExerciseHeader>
   )
 }

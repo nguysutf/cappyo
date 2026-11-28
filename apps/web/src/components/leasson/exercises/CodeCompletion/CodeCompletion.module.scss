@@ -5,34 +5,8 @@
   width: 100%;
 }
 
-.questionSection {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-2;
-}
 
-.badge {
-  align-self: flex-start;
-  padding: 4px 10px;
-  background-color: $color-primary-light;
-  color: $color-primary;
-  border-radius: $radius-round;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 
-.question {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: $color-text;
-  line-height: 1.4;
-
-  @media (min-width: $breakpoint-tablet) {
-    font-size: 1.5rem;
-  }
-}
 
 .codeCard {
   background-color: #1e1e2e;

@@ -1,5 +1,6 @@
-import { Trophy, RotateCcw, Home, Sparkles } from 'lucide-react'
+import { RotateCcw, Home, Sparkles } from 'lucide-react'
 
+import { Cappy } from '@/components/ui/Cappy'
 import type { LessonSummary } from '@/hooks/useLesson'
 
 import styles from './LessonCompletion.module.scss'
@@ -17,9 +18,7 @@ export function LessonCompletion({
 }: LessonCompletionProps) {
   return (
     <div className={styles.completionCard}>
-      <div className={styles.trophyCircle}>
-        <Trophy size={44} />
-      </div>
+      <Cappy humor="concluida" tamanho={200} />
 
       <div>
         <h1 className={styles.title}>Lição Concluída!</h1>

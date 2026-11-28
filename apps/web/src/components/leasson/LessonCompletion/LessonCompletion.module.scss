@@ -19,27 +19,6 @@
   }
 }
 
-.trophyCircle {
-  width: 80px;
-  height: 80px;
-  background-color: $color-warning-light;
-  color: $color-warning-hover;
-  border-radius: $radius-round;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: bounce 1s ease infinite alternate;
-}
-
-@keyframes bounce {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-8px);
-  }
-}
-
 .title {
   font-size: 1.75rem;
   font-weight: 800;

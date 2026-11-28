@@ -18,14 +18,7 @@ export function ProgressBar({
   hearts = 5,
 }: ProgressBarProps) {
   return (
-    <div
-      className={styles.progressContainer}
-      role="progressbar"
-      aria-valuenow={progressPercentage}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-label="Progresso da lição"
-    >
+    <div className={styles.progressContainer}>
       {onClose && (
         <button
           type="button"
@@ -38,7 +31,14 @@ export function ProgressBar({
         </button>
       )}
 
-      <div className={styles.track}>
+      <div
+        className={styles.track}
+        role="progressbar"
+        aria-valuenow={Math.round(progressPercentage)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Progresso da lição"
+      >
         <div
           className={styles.fill}
           style={{ width: `${Math.min(100, Math.max(0, progressPercentage))}%` }}
@@ -48,7 +48,10 @@ export function ProgressBar({
       <span className={styles.label}>
         {current} / {total}
       </span>
-      <span className={styles.hearts} aria-label={`${hearts} corações restantes`}><Heart size={17} fill="currentColor" /> {hearts}</span>
+      <span className={styles.hearts} aria-label={`${hearts} vidas restantes`}>
+        <Heart key={hearts} className={styles.perdeu} size={24} fill="currentColor" aria-hidden="true" />
+        {hearts}
+      </span>
     </div>
   )
 }
