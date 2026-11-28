@@ -9,7 +9,7 @@
 </div>
 
 <h1 align="center">
-  <img src="apps/web/public/favicon.png" alt="Cappyo" width="200">
+  <img src="apps/web/public/logo.png" alt="Cappyo" width="200">
 </h1>
 
 <h4 align="center">Cappyo: Recurso Educacional Aberto para aprender SQL jogando</h4>
@@ -53,13 +53,13 @@ Universidade Tecnológica Federal do Paraná (UTFPR).
 
 ## Funcionalidades
 
-- **Trilha progressiva:** 5 módulos com lições liberadas em sequência.
+- **Trilha progressiva:** 5 módulos e 29 lições liberadas em sequência, cada módulo terminando com um desafio.
 - **Teoria por módulo:** textos curtos com exemplos de SQL executáveis, dicas e resumo.
 - **5 tipos de exercício:** alternativas, completar texto, completar código, ordenar trechos de código e escrever consultas completas.
 - **Correção automática:** compara o resultado da consulta do aluno com o do gabarito, aceitando formas diferentes de chegar à mesma resposta.
 - **Laboratório de SQL:** ambiente livre com três bancos de exemplo (Loja, Biblioteca e Escola).
 - **Videoaulas:** uma por módulo, com legenda ativada por padrão.
-- **Gamificação:** XP, níveis, vidas por lição, sequência de dias e meta diária.
+- **Gamificação:** XP, níveis, vidas por lição, sequência de dias, missões do dia e o Cappy, mascote que reage aos acertos e erros.
 - **Conta e progresso:** cadastro com e-mail e senha; sem conta, o progresso fica no navegador.
 - **Acessibilidade:** navegação por teclado, descrições para leitores de tela, layout responsivo e widget de acessibilidade.
 
@@ -97,7 +97,15 @@ $ cd apps/web
 $ corepack yarn dev
 ```
 
-Essa migration já cria os 5 módulos, 25 lições e os exercícios iniciais. Não é necessário iniciar Docker nem executar um seed separado.
+A aplicação fica disponível em `http://localhost:5173`.
+
+Outros comandos, dentro de `apps/web`:
+
+| Comando | Descrição |
+| --- | --- |
+| `corepack yarn build` | Verifica os tipos e gera a versão de produção em `dist/` |
+| `corepack yarn preview` | Serve a versão de produção localmente |
+| `corepack yarn lint` | Executa o ESLint |
 
 ### Modo convidado
 
@@ -127,7 +135,7 @@ $ corepack yarn supabase link --project-ref SEU_PROJECT_REF
 $ corepack yarn supabase:push
 ```
 
-4. Execute `supabase/seed.sql` no **SQL Editor** do painel para criar a trilha e os exercícios. O seed é idempotente e pode ser executado novamente com segurança.
+As migrations já criam os 5 módulos, as 29 lições e os exercícios. Não é necessário iniciar o Docker nem executar um seed separado.
 
 O arquivo `.env.local` não é versionado.
 
@@ -136,8 +144,10 @@ O arquivo `.env.local` não é versionado.
 O Cappyo é organizado em páginas acessíveis pelo menu superior.
 
 **Minha trilha** mostra os cinco módulos e suas lições. Cada lição é liberada
-depois da anterior; lições ainda sem conteúdo aparecem como "em breve". Em cada
-módulo há atalhos para a teoria e para a videoaula.
+depois da anterior, e as lições de um módulo ficam douradas quando ele é
+concluído. No topo, um atalho leva à próxima lição; ao lado ficam a sequência,
+as missões do dia e uma dica de SQL que muda diariamente. Em cada módulo há
+atalhos para a teoria e para a videoaula.
 
 **Teoria** apresenta o conteúdo do módulo em seções curtas. Os exemplos de SQL
 são executados de verdade e o resultado aparece logo abaixo de cada um. Ao
@@ -148,7 +158,7 @@ e perde uma a cada erro. Cada acerto vale 10 XP, com bônus de 20 XP ao acertar
 todos os exercícios. Nos exercícios de escrita, a consulta pode ser executada
 com o botão ou com `Ctrl + Enter` antes de verificar.
 
-**Cursos** reúne as videoaulas dos cinco módulos, com legenda.
+**Cursos** reúne as videoaulas dos cinco módulos, com legenda, e leva à teoria e aos exercícios de cada um.
 
 **Laboratório** permite escrever e executar qualquer comando SQL em um dos
 bancos de exemplo, sem nota e sem vidas. Alterações como `INSERT` e
