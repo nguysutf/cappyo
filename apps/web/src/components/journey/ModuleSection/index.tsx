@@ -1,4 +1,5 @@
-import { BookOpen, Check, ChevronRight, LockKeyhole, PlayCircle, Sparkles } from 'lucide-react'
+import { BookOpen, PlayCircle, X } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import type { Module } from '@/data/sqlJourney'
@@ -9,52 +10,127 @@ import styles from './ModuleSection.module.scss'
 interface ModuleSectionProps {
   module: Module
   number: number
+  /** posição da primeira lição deste módulo na trilha toda (o zigue-zague continua entre módulos) */
+  firstLessonIndex: number
   getStatus: (lessonId: string) => LessonStatus
   onStartLesson: (lessonId: string) => void
 }
 
-export function ModuleSection({ module, number, getStatus, onStartLesson }: ModuleSectionProps) {
-  const completed = module.lessons.filter((lesson) => getStatus(lesson.id) === 'completed').length
-  const progress = Math.round((completed / module.lessons.length) * 100)
+// Zigue-zague do caminho, como no Duolingo
+const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56]
+
+interface Trecho {
+  d: string
+  feito: boolean
+}
+
+/**
+ * Mede a posição de cada botão de lição e desenha curvas ligando um ao outro.
+ * O trecho fica sólido quando a lição de cima já foi concluída.
+ */
+function useCaminho(chave: string) {
+  const ref = useRef<HTMLOListElement>(null)
+  const [trechos, setTrechos] = useState<Trecho[]>([])
+
+  useLayoutEffect(() => {
+    const lista = ref.current
+
+    if(!lista) return
+
+    const medir = () => {
+      const base = lista.getBoundingClientRect()
+      const itens = Array.from(lista.querySelectorAll<HTMLElement>('[data-no]'))
+      const pontos = itens.map((no) => {
+        const r = no.getBoundingClientRect()
+
+        return {
+          x: r.left + r.width / 2 - base.left,
+          y: r.top + r.height / 2 - base.top,
+          feito: no.dataset.no === 'completed',
+        }
+      })
+
+      setTrechos(pontos.slice(1).map((fim, i) => {
+        const ini = pontos[i]
+        const meio = (ini.y + fim.y) / 2
+
+        return {
+          d: `M ${ini.x} ${ini.y} C ${ini.x} ${meio}, ${fim.x} ${meio}, ${fim.x} ${fim.y}`,
+          feito: ini.feito && fim.feito,
+        }
+      }))
+    }
+
+    medir()
+    const observador = new ResizeObserver(medir)
+
+    observador.observe(lista)
+
+    return () => observador.disconnect()
+  }, [chave])
+
+  return { ref, trechos }
+}
+
+export function ModuleSection({ module, number, firstLessonIndex, getStatus, onStartLesson }: ModuleSectionProps) {
+  const [videoAberto, setVideoAberto] = useState(false)
+  const feitas = module.lessons.filter((lesson) => getStatus(lesson.id) === 'completed').length
+  const completo = feitas === module.lessons.length
+  const offsetDe = (i: number) => OFFSETS[(firstLessonIndex + i) % OFFSETS.length]
+  const caminho = useCaminho(module.lessons.map((lesson) => getStatus(lesson.id)).join())
 
   return (
-    <section id={`mod-${module.id}`} className={styles.section}>
+    <section id={`mod-${module.id}`} className={`${styles.section} ${styles[module.color]} ${completo ? styles.completo : ''}`} aria-labelledby={`titulo-${module.id}`}>
       <header className={`${styles.banner} ${styles[module.color]}`}>
-        <div className={styles.bannerTop}>
-          <span className={styles.moduleNumber}>{String(number).padStart(2, '0')}</span>
-          <div>
-            <p className={styles.kicker}>Fase {number} <span>•</span> {completed === module.lessons.length ? 'concluída' : completed > 0 ? 'em andamento' : 'não iniciada'}</p>
-            <h2 className={styles.title}>{module.title}</h2>
-            <p className={styles.description}>{module.description}</p>
-          </div>
-          <div className={styles.progressLabel} aria-label={`${progress}% concluído`}><strong>{progress}%</strong><span>progresso</span></div>
+        <div className={styles.texto}>
+          <p className={styles.modulo}>Módulo {number}</p>
+          <h2 id={`titulo-${module.id}`}>{module.title}</h2>
+          <p className={styles.descricao}>{module.description}</p>
         </div>
-        <div className={styles.progressTrack}><span style={{ width: `${progress}%` }} /></div>
-        <div className={styles.progressMeta}><span>{completed}/{module.lessons.length} lições</span><span>{progress === 100 ? <><Check size={14} /> Fase completa</> : <><Sparkles size={14} /> +{module.lessons.length - completed} desafios</>}</span></div>
+
+        <div className={styles.acoes}>
+          <Link to={`/teoria/${module.id}`} className={styles.acao} aria-label={`Ler a teoria de ${module.title}`} title="Ler a teoria">
+            <BookOpen size={22} aria-hidden="true" />
+          </Link>
+          {module.videoId && (
+            <button
+              type="button"
+              className={styles.acao}
+              onClick={() => setVideoAberto(!videoAberto)}
+              aria-expanded={videoAberto}
+              aria-label={videoAberto ? 'Fechar videoaula' : `Assistir videoaula de ${module.title}`}
+              title={videoAberto ? 'Fechar videoaula' : 'Assistir videoaula'}
+            >
+              {videoAberto ? <X size={22} aria-hidden="true" /> : <PlayCircle size={22} aria-hidden="true" />}
+            </button>
+          )}
+        </div>
+
+        <p className={styles.contagem}>{feitas} de {module.lessons.length} lições</p>
       </header>
 
-      <Link to={`/teoria/${module.id}`} className={styles.teoria}>
-        <BookOpen size={20} aria-hidden="true" />
-        <span>Ler a teoria antes de praticar</span>
-        <ChevronRight size={18} aria-hidden="true" />
-      </Link>
-
-      {module.videoId && (
-        <details className={styles.video}>
-          <summary>
-            <PlayCircle size={20} aria-hidden="true" /> Assistir videoaula
-          </summary>
+      {videoAberto && module.videoId && (
+        <div className={styles.video}>
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${module.videoId}?cc_load_policy=1&cc_lang_pref=pt&hl=pt-BR`}
             title={`Videoaula do módulo ${number}: ${module.title}`}
-            loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
           />
-        </details>
+        </div>
       )}
 
-      <ol className={styles.path}>
+      <ol className={styles.path} ref={caminho.ref}>
+        <svg className={styles.trilha} aria-hidden="true" width="100%" height="100%">
+          {caminho.trechos.map((trecho, i) => (
+            <path
+              key={i}
+              d={trecho.d}
+              className={trecho.feito ? styles.trechoFeito : styles.trecho}
+            />
+          ))}
+        </svg>
+
         {module.lessons.map((lesson, i) => (
           <LessonNode
             key={lesson.id}
@@ -62,11 +138,12 @@ export function ModuleSection({ module, number, getStatus, onStartLesson }: Modu
             title={lesson.title}
             status={getStatus(lesson.id)}
             color={module.color}
+            offset={offsetDe(i)}
+            golden={completo}
             onStart={() => onStartLesson(lesson.id)}
           />
         ))}
       </ol>
-      <p className={styles.nextHint}><LockKeyhole size={14} /> Complete as lições na ordem para desbloquear a próxima fase</p>
     </section>
   )
 }

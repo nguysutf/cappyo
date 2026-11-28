@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Hourglass, Lock, Play, Star } from 'lucide-react'
+import { Check, Hourglass, Lock, Play } from 'lucide-react'
 
 import styles from './LessonNode.module.scss'
 
@@ -9,6 +9,10 @@ interface LessonNodeProps {
   title: string
   status: LessonStatus
   color: string
+  /** deslocamento horizontal do zigue-zague, em px */
+  offset: number
+  /** fica dourada quando o módulo inteiro foi concluído */
+  golden?: boolean
   onStart: () => void
 }
 
@@ -19,32 +23,26 @@ const statusLabel = {
   soon: 'em breve',
 }
 
-export function LessonNode({ index, title, status, color, onStart }: LessonNodeProps) {
-  let Icon = Lock
+const icons = { completed: Check, current: Play, locked: Lock, soon: Hourglass }
 
-  if(status === 'completed') Icon = Check
-  if(status === 'current') Icon = Play
-  if(status === 'soon') Icon = Hourglass
-
+export function LessonNode({ index, title, status, color, offset, golden = false, onStart }: LessonNodeProps) {
+  const Icon = icons[status]
   const bloqueada = status === 'locked' || status === 'soon'
 
   return (
-    <li className={styles.item}>
+    <li className={`${styles.item} ${styles[status]}`} style={{ '--offset': `${offset}px` } as React.CSSProperties}>
+      {status === 'current' && <span className={styles.bubble} aria-hidden="true">Começar</span>}
       <button
         type="button"
-        className={`${styles.node} ${bloqueada ? styles.locked : ''}`}
+        className={`${styles.node} ${golden ? styles.golden : styles[color]}`}
+        data-no={status}
         onClick={onStart}
         disabled={bloqueada}
-        aria-label={`Lição ${index}: ${title} — ${statusLabel[status]}`}
+        aria-label={`Lição ${index}: ${title}, ${statusLabel[status]}`}
       >
-        <span className={`${styles.iconWrap} ${styles[color]} ${bloqueada ? styles.locked : ''}`}><Icon size={20} strokeWidth={2.6} aria-hidden="true" /></span>
-        <span className={styles.lessonCopy}><span className={styles.step}>LIÇÃO {String(index).padStart(2, '0')}</span><span className={styles.title}>{title}</span></span>
-        <span className={`${styles.meta} ${status === 'current' ? styles.currentMeta : ''}`}>
-          {status === 'completed' ? <><Check size={13} /> concluída</> : status === 'current' ? 'começar agora' : statusLabel[status]}
-        </span>
-        <span className={styles.reward}><Star size={12} fill="currentColor" aria-hidden="true" /> 10 XP por acerto</span>
-        <ChevronRight className={styles.chevron} size={19} aria-hidden="true" />
+        <Icon size={30} strokeWidth={3} aria-hidden="true" fill={status === 'current' ? 'currentColor' : 'none'} />
       </button>
+      <span className={styles.title} aria-hidden="true">{title}</span>
     </li>
   )
 }
