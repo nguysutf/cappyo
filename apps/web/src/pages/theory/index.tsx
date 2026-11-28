@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, FlaskConical, PlayCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FlaskConical, PlayCircle } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 
 import { SiteHeader } from '@/components/layout/SiteHeader'
@@ -24,21 +24,20 @@ export function TheoryPage() {
       <SiteHeader />
 
       <main className={styles.main}>
-        <header className={styles.topo}>
-          <p className={styles.eyebrow}><BookOpen size={15} aria-hidden="true" /> MÓDULO {indice + 1} · TEORIA</p>
+        <header className={`${styles.topo} ${styles[modulo.color]}`}>
+          <p className={styles.modulo}>Módulo {indice + 1} de {sqlJourney.length}</p>
           <h1>{modulo.title}</h1>
           <p className={styles.intro}>{formatar(conteudo.intro)}</p>
           <div className={styles.atalhos}>
-            <Link to="/cursos"><PlayCircle size={16} aria-hidden="true" /> Assistir a videoaula</Link>
-            <Link to="/laboratorio"><FlaskConical size={16} aria-hidden="true" /> Testar no Laboratório</Link>
+            {modulo.videoId && (
+              <Link to="/cursos"><PlayCircle size={18} aria-hidden="true" /> Assistir a videoaula</Link>
+            )}
+            <Link to="/laboratorio"><FlaskConical size={18} aria-hidden="true" /> Testar no laboratório</Link>
           </div>
         </header>
 
         <TheoryContent theory={conteudo} />
 
-        <Link to={`/journeys/sql#mod-${modulo.id}`} className={styles.praticar}>
-          Ir para os exercícios <ArrowRight size={18} aria-hidden="true" />
-        </Link>
 
         <nav className={styles.navegacao} aria-label="Outros módulos">
           {anterior ? (
@@ -49,6 +48,15 @@ export function TheoryPage() {
           )}
         </nav>
       </main>
+
+      <div className={styles.barra}>
+        <div className={styles.barraInner}>
+          <p>Leu tudo? Hora de praticar.</p>
+          <Link to={`/journeys/sql#mod-${modulo.id}`} className={styles.praticar}>
+            Ir para os exercícios
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }
