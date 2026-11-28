@@ -1,9 +1,9 @@
-import { BookOpen, PlayCircle } from 'lucide-react'
-import { useState } from 'react'
+import { BookOpen, Check } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
+import cappyOculos from '@/assets/cappy/cappy-oculos.png'
 import { SiteHeader } from '@/components/layout/SiteHeader'
-import { formatar, TheoryContent } from '@/components/theory/TheoryContent'
+import { formatar } from '@/components/theory/TheoryContent'
 import { sqlJourney } from '@/data/sqlJourney'
 import { getTheory } from '@/data/theory'
 
@@ -19,7 +19,6 @@ const titulos: Record<string, string> = {
 
 export function CoursesPage() {
   const navigate = useNavigate()
-  const [abertas, setAbertas] = useState<Record<string, boolean>>({})
   const aulas = sqlJourney.filter((mod) => mod.videoId)
 
   return (
@@ -28,63 +27,61 @@ export function CoursesPage() {
 
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}><PlayCircle size={15} aria-hidden="true" /> VIDEOAULAS</p>
-          <h1>Cursos</h1>
-          <p>As 5 aulas da trilha de SQL, uma por módulo, cada uma com a sua teoria. Assista, leia e depois pratique os exercícios.</p>
+          <img src={cappyOculos} alt="" draggable={false} />
+          <div>
+            <h1>Videoaulas</h1>
+            <p>Uma aula por módulo da trilha, com legenda. Assista, leia a teoria e depois pratique.</p>
+          </div>
         </header>
 
         <ol className={styles.lista}>
           {aulas.map((mod, i) => {
             const teoria = getTheory(mod.id)
+            const titulo = titulos[mod.id] ?? mod.title
 
             return (
-              <li key={mod.id} className={styles.aula}>
-                <div className={styles.topo}>
+              <li key={mod.id} className={`${styles.aula} ${styles[mod.color]}`}>
+                <div className={styles.faixa}>
+                  <span>Aula {i + 1} · {mod.title}</span>
+                  <h2>{titulo}</h2>
+                </div>
+
+                <div className={styles.corpo}>
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${mod.videoId}?cc_load_policy=1&cc_lang_pref=pt&hl=pt-BR`}
-                    title={`Aula ${i + 1}: ${titulos[mod.id] ?? mod.title}`}
+                    title={`Aula ${i + 1}: ${titulo}`}
                     loading="lazy"
                     allow="encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
-                  <div className={styles.info}>
-                    <span className={styles.numero}>Aula {i + 1} · {mod.title}</span>
-                    <h2>{titulos[mod.id] ?? mod.title}</h2>
+
+                  <div className={styles.detalhes}>
                     {teoria ? (
                       <>
-                        <p className={styles.aprende}>Nesta aula você aprende:</p>
+                        <h3>Nesta aula você aprende</h3>
                         <ul className={styles.topicos}>
-                          {teoria.summary.map((item) => <li key={item}>{formatar(item)}</li>)}
+                          {teoria.summary.map((item) => (
+                            <li key={item}>
+                              <Check size={18} strokeWidth={3} aria-hidden="true" />
+                              <span>{formatar(item)}</span>
+                            </li>
+                          ))}
                         </ul>
                       </>
                     ) : <p>{mod.description}</p>}
-                    <button type="button" className={styles.praticar} onClick={() => navigate(`/journeys/sql#mod-${mod.id}`)}>
-                      Praticar este módulo
-                    </button>
+
+                    <div className={styles.acoes}>
+                      <button type="button" className={styles.praticar} onClick={() => navigate(`/journeys/sql#mod-${mod.id}`)}>
+                        Praticar
+                      </button>
+                      {teoria && (
+                        <Link to={`/teoria/${mod.id}`} className={styles.teoria}>
+                          <BookOpen size={18} aria-hidden="true" /> Ler a teoria
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                {teoria && (
-                  <details
-                    className={styles.teoria}
-                    onToggle={(e) => {
-                      const aberta = e.currentTarget.open
-
-                      setAbertas((atual) => ({ ...atual, [mod.id]: aberta }))
-                    }}
-                  >
-                    <summary>
-                      <BookOpen size={18} aria-hidden="true" /> Ler a teoria completa
-                    </summary>
-                    {abertas[mod.id] && (
-                      <div className={styles.teoriaConteudo}>
-                        <p className={styles.teoriaIntro}>{formatar(teoria.intro)}</p>
-                        <TheoryContent theory={teoria} headingLevel={3} />
-                        <Link to={`/teoria/${mod.id}`} className={styles.abrirPagina}>Abrir a teoria em página inteira</Link>
-                      </div>
-                    )}
-                  </details>
-                )}
               </li>
             )
           })}
