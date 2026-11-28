@@ -1,5 +1,4 @@
-import { CheckCircle2, XCircle } from 'lucide-react'
-
+import { Cappy } from '@/components/ui/Cappy'
 import type { ExerciseValidationResult } from '@/types/lesson'
 
 import styles from './FeedbackFooter.module.scss'
@@ -34,17 +33,11 @@ export function FeedbackFooter({
       <div className={styles.inner}>
         {isAnswered ? (
           <div className={styles.feedbackArea}>
-            <div
-              className={`${styles.statusIconWrapper} ${
-                feedback.isCorrect ? styles.correctIcon : styles.incorrectIcon
-              }`}
-            >
-              {feedback.isCorrect ? (
-                <CheckCircle2 size={32} />
-              ) : (
-                <XCircle size={32} />
-              )}
-            </div>
+            <Cappy
+              humor={feedback.isCorrect ? 'acertou' : 'errou'}
+              tamanho={96}
+              className={styles.cappy}
+            />
 
             <div className={styles.feedbackContent}>
               <h2

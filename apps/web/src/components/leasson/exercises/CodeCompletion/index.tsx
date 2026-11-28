@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react'
 
+import { ExerciseHeader } from '@/components/leasson/ExerciseHeader'
 import type { CodeCompletionExercise } from '@/types/lesson'
 
 import styles from './CodeCompletion.module.scss'
@@ -39,10 +40,7 @@ export function CodeCompletion({
 
   return (
     <div className={styles.container}>
-      <div className={styles.questionSection}>
-        {exercise.title && <span className={styles.badge}>{exercise.title}</span>}
-        <h1 className={styles.question}>{exercise.question}</h1>
-      </div>
+      <ExerciseHeader instruction="Complete o código" question={exercise.question} />
 
       <div className={styles.codeCard}>
         <div className={styles.codeHeader}>

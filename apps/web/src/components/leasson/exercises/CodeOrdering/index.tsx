@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 
+import { ExerciseHeader } from '@/components/leasson/ExerciseHeader'
 import type { CodeOrderingExercise } from '@/types/lesson'
 
 import styles from './CodeOrdering.module.scss'
@@ -44,11 +45,9 @@ export function CodeOrdering({ exercise, value, onChange, isAnswered }: CodeOrde
 
   return (
     <div className={styles.container}>
-      <div>
-        {exercise.title && <span className={styles.badge}>{exercise.title}</span>}
-        <h1 className={styles.question}>{exercise.question}</h1>
+      <ExerciseHeader instruction="Coloque o código em ordem" question={exercise.question}>
         <p className={styles.hint}>Use as setas para colocar os trechos na ordem certa.</p>
-      </div>
+      </ExerciseHeader>
 
       <ol className={styles.list} aria-label="Trechos de código">
         {order.map((fragment, i) => {

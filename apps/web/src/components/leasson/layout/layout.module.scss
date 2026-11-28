@@ -51,16 +51,23 @@
 .exerciseWrapper {
   width: 100%;
   max-width: 720px;
-  animation: fadeIn 0.25s ease-out;
+
+  // Cada exercício novo entra deslizando da direita
+  > * {
+    animation: fadeIn 0.25s ease-out;
+  }
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exerciseWrapper > * { animation: none; }
 }

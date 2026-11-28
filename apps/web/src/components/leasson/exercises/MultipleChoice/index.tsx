@@ -1,6 +1,7 @@
 import { Check, X } from 'lucide-react'
 import { useEffect } from 'react'
 
+import { ExerciseHeader } from '@/components/leasson/ExerciseHeader'
 import type { MultipleChoiceExercise } from '@/types/lesson'
 
 import styles from './MultipleChoice.module.scss'
@@ -50,10 +51,7 @@ export function MultipleChoice({
 
   return (
     <div className={styles.container}>
-      <div className={styles.questionSection}>
-        {exercise.title && <span className={styles.badge}>{exercise.title}</span>}
-        <h1 className={styles.question}>{exercise.question}</h1>
-      </div>
+      <ExerciseHeader instruction="Escolha a resposta certa" question={exercise.question} />
 
       <div
         className={styles.optionsGrid}

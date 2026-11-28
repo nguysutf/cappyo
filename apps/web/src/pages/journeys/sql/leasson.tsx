@@ -7,6 +7,7 @@ import { LeassonLayout } from '@/components/leasson/layout'
 import { LessonCompletion } from '@/components/leasson/LessonCompletion'
 import { ProgressBar } from '@/components/leasson/ProgressBar'
 import { Button } from '@/components/ui/Button'
+import { Cappy } from '@/components/ui/Cappy'
 import { useLesson } from '@/hooks/useLesson'
 import { VIDAS_POR_LICAO } from '@/services/game'
 import { lessonService } from '@/services/lessonService'
@@ -151,6 +152,7 @@ export function SqlLessonPage() {
     return (
       <LeassonLayout>
         <div role="alert" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+          <Cappy humor="dormindo" tamanho={220} />
           <h1>Suas vidas acabaram!</h1>
           <p>Revise o conteúdo e tente de novo.</p>
           <Button onClick={recomecar}>Tentar de novo</Button>
